@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schöne Ferien &amp; Kleines Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            midnight: '#090e1a',
+            slatecard: '#11192c',
+            slateelevated: '#17223b',
+            amberwarm: '#f5b95f',
+            goldsoft: '#ffd98e',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Базовые стили и атмосферный зимний фон */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090e1a;
+      color: #eef2ff;
+      overflow-x: hidden;
+    }
+
+    /* Тёплое зимнее свечение поверх тёмного сланца */
+    .winter-bg {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 185, 95, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 18%, rgba(125, 165, 235, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(245, 185, 95, 0.08), transparent 45%),
+        linear-gradient(180deg, #090e1a 0%, #0d1526 52%, #080c16 100%);
+    }
+
+    /* Стеклянные карточки с тёплой окантовкой */
+    .glass-card {
+      background: rgba(17, 25, 44, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 217, 142, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Поле Base64 с удобным выделением без лишнего шума */
+    .base64-box {
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    /* Лёгкая анимация падающих снежинок */
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(28px, 105vh, 0) rotate(220deg);
+        opacity: 0;
+      }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: 1;
+      color: rgba(255, 240, 205, 0.55);
+      animation: snowfall linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="winter-bg min-h-screen antialiased selection:bg-amber-400/25 selection:text-amber-200">
+  <!-- Декоративный лёгкий снегопад -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
+  <!-- Основной контейнер открытки -->
+  <main class="relative z-10 mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <article class="glass-card rounded-3xl p-5 sm:p-8 md:p-10 space-y-8">
+      <!-- Верхний бейдж и заголовок открытки -->
+      <header class="space-y-4 text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-400/10 px-4 py-1.5 text-xs sm:text-sm font-medium text-amber-200">
+          <span>*</span>
+          <span>Start in die Ferien</span>
+          <span>*</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-amber-100">
+          Eine kleine Winterüberraschung für euch
+        </h1>
+      </header>
+
+      <!-- Горизонтальная открытка с ноутбуком и терминалом -->
+      <section aria-label="Grußkarte">
+        <div class="overflow-hidden rounded-2xl border border-amber-300/20 bg-slateelevated shadow-lg">
+          <img
+            src="watermarked_img_3074448508028709646.jpg"
+            alt="Winterliche Grußkarte mit Laptop, Terminal-Ausgabe, Tasse und Weihnachtsbaum mit Technik-Details"
+            class="w-full h-auto max-h-[440px] object-cover object-center block"
+            onerror="this.onerror=null;this.src='https://placehold.co/1280x720/11192c/ffd98e?text=Schoene+Ferien+%7C+Winter+Quest';"
+          />
+        </div>
+      </section>
+
+      <!-- Тёплое поздравительное сообщение -->
+      <section class="rounded-2xl border border-amber-200/10 bg-slate-900/55 p-5 sm:p-6">
+        <p class="text-base sm:text-lg leading-relaxed text-slate-100">
+          Bald stehen die Ferien an und ich wollte allen einfach eine kleine Freude machen. Das ist eine kleine Überraschung für alle zum Start in die Pause, darin steckt ein spannendes Tool für eigene Daten und ein kleiner Bonus von mir.
+        </p>
+        <p class="mt-3 text-base sm:text-lg leading-relaxed text-slate-100">
+          Um zum nächsten Schritt zu kommen, dekodiere diesen String (unten steht, wie das geht):
+        </p>
+      </section>
+
+      <!-- Блок со строкой Base64 и кнопкой копирования -->
+      <section aria-labelledby="base64-heading" class="rounded-2xl border border-amber-300/25 bg-slate-950/75 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 id="base64-heading" class="text-base sm:text-lg font-semibold text-amber-200">
+              Base64-String
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Klicke auf Kopieren, um den gesamten String sauber in die Zwischenablage zu legen.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            data-copy-target="base64-payload"
+            class="copy-btn inline-flex items-center justify-center gap-2 rounded-xl border border-amber-300/40 bg-gradient-to-r from-amber-400/25 to-amber-500/15 px-4 py-2.5 text-sm font-semibold text-amber-100 hover:from-amber-400/35 hover:to-amber-500/25 active:scale-[0.99] transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="btn-label">Kopieren</span>
+          </button>
+        </div>
+
+        <div
+          id="base64-payload"
+          class="base64-box rounded-xl border border-slate-800 bg-[#070b14] p-4 font-mono text-xs sm:text-sm leading-relaxed text-amber-100/95"
+        >U3VwZXIsIGRlciBlcnN0ZSBTY2hyaXR0IGlzdCBnZXNjaGFmZnQhCgpJY2ggd29sbHRlIGRpciBuaWNodCBlaW5mYWNoIGVpbmVuIHRyb2NrZW5lbiBMaW5rIHNjaGlja2VuLCBzb25kZXJuIG1laW5lIGxpZWJzdGVuIFRvb2xzIHRlaWxlbiwgZGllIGljaCBzZWxic3QgaW0gQWxsdGFnIG51dHplLgoKRGVpbiBMb290OgotIFByb2dyYW1tIChBbnl0eXBlKTogaHR0cHM6Ly9kb3dubG9hZC5hbnl0eXBlLmlvLwotIE1laW5lIFNhbW1sdW5nIG1pdCBkZW4gVG9vbHM6IGh0dHBzOi8vY3J5cHRwYWQuZnIvZmlsZS8jLzIvZmlsZS9OUzlBMTBhdWgyQk1relFidC1qNnZ0TnovCgpXYXMgaXN0IEFueXR5cGU6CkFueXR5cGUgaXN0IGVpbiBUb29sIGbDvHIgTm90aXplbiB1bmQgV2lzc2Vuc2RhdGVuYmFua2VuIHJ1bmQgdW0gT2JqZWt0ZSwgVmVya27DvHBmdW5nZW4gdW5kIGxva2FsZSBTcGVpY2hlcnVuZyBtaXQgRm9rdXMgYXVmIFByaXZhdHNwaMOkcmUuIEljaCBtYWcgZXMsIHdlaWwgaWNoIGRhbWl0IGVpZ2VuZSBOb3RpemVuIHVuZCBUaGVtZW4gc2F1YmVyIGluIG1laW5lbSBlaWdlbmVuIFN5c3RlbSBoYWx0ZW4ga2FubiBzdGF0dCBpbiBpcmdlbmRlaW5lciBDbG91ZC4KClNvIGdlaHQgZXMgd2VpdGVyOgoxLiBMYWRlIGRpZSBTYW1tbHVuZyBoZXJ1bnRlciB1bmQgw7ZmZm5lIGRpZSBEb3dubG9hZC1TZWl0ZSBmw7xyIEFueXR5cGUuCjIuIEluc3RhbGxpZXJlIEFueXR5cGUgYXVmIGRlaW5lbSBHZXLDpHQgKEluc3RhbGxlciBzdGFydGVuIHVuZCBkZW4gU2Nocml0dGVuIGZvbGdlbikuCjMuIEVyc3RlbGxlIGRlaW5lbiBlaWdlbmVuIEJlcmVpY2g6IEJlaW0gZXJzdGVuIFN0YXJ0IFByb2ZpbCBiencuIFZhdWx0IGVpbnJpY2h0ZW4gdW5kIMO8YmVyIGRhcyBQbHVzLVN5bWJvbCBlaW5lbiBuZXVlbiBTcGFjZSBiencuIENoYW5uZWwgYW5sZWdlbiBvZGVyIGVpbmVuIGJlc3RlaGVuZGVuIG51dHplbi4KNC4gw5ZmZm5lIGRvcnQgZGllIERhdGVpOiBJbiBkZW4gRWluc3RlbGx1bmdlbiBkZWluZXMgU3BhY2UgYnp3LiBDaGFubmVsIGF1ZiBJbXBvcnQga2xpY2tlbiB1bmQgZGllIGhlcnVudGVyZ2VsYWRlbmUgRGF0ZWkgaW1wb3J0aWVyZW4uIERhcmluIGhhYmUgaWNoIG1laW5lIGxpZWJzdGVuIFRvb2xzIHVuZCBlaW5lIGtsZWluZSBCb3RzY2hhZnQgZsO8ciBkaWNoIHp1c2FtbWVuZ2VzdGVsbHQuCgpGcm9oZSBXZWlobmFjaHRlbiB1bmQgZWluZW4gZ3V0ZW4gUnV0c2NoIGlucyBuZXVlIEphaHIh</div>
+      </section>
+
+      <!-- Три способа расшифровать строку -->
+      <section aria-labelledby="decode-heading" class="space-y-4">
+        <div>
+          <h2 id="decode-heading" class="text-lg sm:text-xl font-semibold text-amber-200">
+            So entschlüsselst du ihn
+          </h2>
+          <p class="text-sm text-slate-400">
+            Wähle einfach den Weg, der für dich am bequemsten ist.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <!-- 1. Linux / macOS Terminal -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <span class="text-sm font-semibold text-amber-100">
+                Linux / macOS (Terminal)
+              </span>
+              <button
+                type="button"
+                data-copy-target="cmd-unix"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-300/40 hover:text-amber-100 transition cursor-pointer self-start sm:self-auto"
+              >
+                <span class="btn-label">Kopieren</span>
+              </button>
+            </div>
+            <pre id="cmd-unix" class="overflow-x-auto rounded-xl bg-[#070b14] p-3.5 font-mono text-xs sm:text-sm text-emerald-300">echo "DEIN_STRING" | base64 -d</pre>
+          </div>
+
+          <!-- 2. Windows PowerShell -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <span class="text-sm font-semibold text-amber-100">
+                Windows (PowerShell)
+              </span>
+              <button
+                type="button"
+                data-copy-target="cmd-ps"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-300/40 hover:text-amber-100 transition cursor-pointer self-start sm:self-auto"
+              >
+                <span class="btn-label">Kopieren</span>
+              </button>
+            </div>
+            <pre id="cmd-ps" class="overflow-x-auto rounded-xl bg-[#070b14] p-3.5 font-mono text-xs sm:text-sm text-sky-300">[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("DEIN_STRING"))</pre>
+          </div>
+
+          <!-- 3. Im Browser -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <span class="text-sm font-semibold text-amber-100">
+                Im Browser
+              </span>
+              <button
+                type="button"
+                data-copy-target="cmd-browser"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-300/40 hover:text-amber-100 transition cursor-pointer self-start sm:self-auto"
+              >
+                <span class="btn-label">Kopieren</span>
+              </button>
+            </div>
+            <p id="cmd-browser" class="text-sm text-slate-300">
+              String einfach in einen beliebigen Online-Base64-Decoder einfügen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Заключительное праздничное пожелание -->
+      <footer class="rounded-2xl border border-amber-300/20 bg-gradient-to-r from-amber-400/10 via-slate-900/70 to-amber-400/10 p-5 sm:p-6 text-center space-y-1.5">
+        <p class="text-sm sm:text-base text-slate-200">
+          Falls etwas hakt oder nicht klappt, meld dich gern.
+        </p>
+        <p class="text-lg sm:text-xl font-semibold text-amber-200">
+          Schöne Ferien!
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Ненавязчивое уведомление о копировании (вместо alert) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none rounded-xl border border-amber-300/40 bg-slate-900/95 px-4 py-2.5 text-sm font-medium text-amber-100 shadow-2xl transition-all duration-200"
+  >
+    In die Zwischenablage kopiert.
+  </div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast-banner');
+      let toastTimeout = null;
+
+      /**
+       * Показывает короткое уведомление внизу экрана без блокировки интерфейса.
+       * @param {string} message Текст уведомления
+       */
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        }, 2000);
+      }
+
+      /**
+       * Копирует текст в буфер обмена с надёжным fallback через execCommand
+       * для сред внутри iframe.
+       * @param {string} text Строка для копирования
+       * @returns {boolean}
+       */
+      function copyTextToClipboard(text) {
+        try {
+          const helperArea = document.createElement('textarea');
+          helperArea.value = text;
+          helperArea.setAttribute('readonly', '');
+          helperArea.style.position = 'fixed';
+          helperArea.style.top = '-9999px';
+          helperArea.style.left = '-9999px';
+          document.body.appendChild(helperArea);
+          helperArea.select();
+          helperArea.setSelectionRange(0, helperArea.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(helperArea);
+          if (ok) return true;
+        } catch (err) {
+          // Пробуем резервный путь через Clipboard API
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return true;
+        }
+        return false;
+      }
+
+      // Обработчики всех кнопок "Kopieren"
+      document.querySelectorAll('.copy-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.getAttribute('data-copy-target');
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (!targetEl) return;
+
+          const textToCopy = targetEl.textContent || '';
+          const copied = copyTextToClipboard(textToCopy);
+          const labelEl = button.querySelector('.btn-label');
+
+          if (copied) {
+            if (labelEl) {
+              const previousLabel = labelEl.textContent;
+              labelEl.textContent = 'Kopiert';
+              setTimeout(() => {
+                labelEl.textContent = previousLabel || 'Kopieren';
+              }, 1600);
+            }
+            showToast('Kopiert.');
+          } else {
+            showToast('Bitte Text manuell markieren und kopieren.');
+          }
+        });
+      });
+
+      // Создаём несколько мягких снежинок для зимней атмосферы
+      const snowLayer = document.getElementById('snow-layer');
+      if (snowLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const flakeCount = 18;
+        const symbols = ['·', '*', '❄'];
+        for (let i = 0; i < flakeCount; i += 1) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = symbols[i % symbols.length];
+          flake.style.left = `${(i * 5.6 + 2) % 98}%`;
+          flake.style.fontSize = `${11 + (i % 4) * 4}px`;
+          flake.style.animationDuration = `${9 + (i % 6) * 2.5}s`;
+          flake.style.animationDelay = `${-((i * 1.3) % 10)}s`;
+          snowLayer.appendChild(flake);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
